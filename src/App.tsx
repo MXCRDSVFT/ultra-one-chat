@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 
 type Message = { role: "you" | "eve"; text: string };
 type Health = { ok: boolean; identity?: string; engine?: string; circuit7Receiver?: boolean };
