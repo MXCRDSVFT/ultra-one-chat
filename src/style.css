@@ -31,3 +31,19 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .composer textarea{resize:vertical;min-height:75px;margin-bottom:0}
 .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 footer{color:var(--muted);font-size:11px;padding:16px 4px 0}
+
+.tabs{display:flex;gap:8px;margin-top:15px}
+.tabs button{background:rgba(20,25,39,.75);border-color:var(--line);color:var(--muted);flex:1}
+.tabs button.active{background:#514b8d;border-color:#7770bb;color:white}
+.knowledge-intro{margin:13px 0}
+.knowledge-search{display:flex;gap:8px}
+.knowledge-search input{margin:0;min-width:0}
+.knowledge-search button{white-space:nowrap}
+.knowledge-status{margin:12px 0}
+.resource-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+.resource{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#101725}
+.resource span{font-size:10px;color:var(--accent);letter-spacing:.08em}
+.resource a{color:var(--ink);text-decoration:none;font-weight:650;overflow-wrap:anywhere}
+.resource a:hover{text-decoration:underline;color:#c8c2ff}
+.attribution{font-size:10px;color:var(--muted);margin-top:13px}
+@media(max-width:520px){.knowledge-search{flex-direction:column}.knowledge-search button{width:100%}}
