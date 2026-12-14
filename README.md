@@ -34,4 +34,4 @@ Add the exact deployed Ultra One Chat origin to Eve-Connect's server-side `EVE_C
 
 ## Platform status
 
-The web client is implemented as an installable PWA. A native Android APK/Capacitor wrapper is not yet present in this repository. The README's earlier Book of Secret Knowledge integration claim is not implemented here; no BSK source repository or stable API contract has been wired into this client.
+The web client is implemented as an installable PWA. Its Knowledge tab searches the read-only curated index from the MXCRDSVFT Book of Secret Knowledge fork through Eve-Connect; the dedicated hacking/penetration-testing chapter and offensive-tool entries are excluded. No commands or linked tools are executed. A native Android APK/Capacitor wrapper is not yet present in this repository.
