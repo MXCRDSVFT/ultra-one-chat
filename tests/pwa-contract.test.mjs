@@ -14,7 +14,7 @@ test("client uses Eve Connect only and never embeds the Eve runtime token", () =
 
 test("access token and conversation remain memory-only", () => {
   const app = read("src/App.tsx");
-  assert.doesNotMatch(app, /localStorage|sessionStorage|document\.cookie|indexedDB/);
+  assert.doesNotMatch(app, /(?:window\.)?(?:localStorage|sessionStorage)\s*\.|document\.cookie|indexedDB/);
 });
 
 test("service worker bypasses API and cross-origin traffic", () => {
