@@ -35,7 +35,7 @@ test("Knowledge tab uses the authenticated read-only BSK endpoint", () => {
   const app = read("src/App.tsx");
   assert.match(library, /\/api\/knowledge/);
   assert.match(library, /target="_blank" rel="noopener noreferrer"/);
-  assert.match(library, /No commands/);
+  assert.match(library, /Nothing is downloaded, installed, or executed/);
   assert.match(app, /KnowledgeLibrary/);
   assert.match(read("README.md"), /read-only curated index/);
 });
