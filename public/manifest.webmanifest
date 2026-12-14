@@ -1,0 +1,12 @@
+{
+  "name": "Ultra One Chat",
+  "short_name": "Ultra Chat",
+  "description": "Authenticated mobile client for Eve Ultra through Eve Connect.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b13",
+  "theme_color": "#090b13",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
