@@ -29,3 +29,13 @@ test("PWA is installable without offline conversation persistence", () => {
   assert.equal(manifest.display, "standalone");
   assert.match(read("README.md"), /Conversation messages and access tokens are not persisted/);
 });
+
+test("Knowledge tab uses the authenticated read-only BSK endpoint", () => {
+  const library = read("src/KnowledgeLibrary.tsx");
+  const app = read("src/App.tsx");
+  assert.match(library, /\/api\/knowledge/);
+  assert.match(library, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(library, /No commands/);
+  assert.match(app, /KnowledgeLibrary/);
+  assert.match(read("README.md"), /read-only curated index/);
+});
