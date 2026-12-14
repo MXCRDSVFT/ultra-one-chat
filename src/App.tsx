@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import { KnowledgeLibrary } from "./KnowledgeLibrary";
 
 type Message = { role: "you" | "eve"; text: string };
 type Health = { ok: boolean; identity?: string; engine?: string; circuit7Receiver?: boolean };
@@ -28,6 +29,7 @@ export default function App() {
   const [status, setStatus] = useState(configuredBase ? "Not connected" : "Connect URL not configured");
   const [busy, setBusy] = useState(false);
   const [circuit7, setCircuit7] = useState("Private");
+  const [tab, setTab] = useState<"chat" | "knowledge">("chat");
 
   async function connect() {
     if (!base || !accessToken.trim()) {
@@ -119,6 +121,12 @@ export default function App() {
         <div className="meta"><span>Identity: Eve</span><span>Engine: Ultra</span><span>Circuit 7: {circuit7}</span></div>
       </section>
 
+      <nav className="tabs" aria-label="Ultra One sections">
+        <button type="button" className={tab === "chat" ? "active" : ""} aria-pressed={tab === "chat"} onClick={() => setTab("chat")}>Chat</button>
+        <button type="button" className={tab === "knowledge" ? "active" : ""} aria-pressed={tab === "knowledge"} onClick={() => setTab("knowledge")}>Knowledge</button>
+      </nav>
+
+      {tab === "chat" ? (
       <section className="panel">
         <div className="chat-head"><div><p className="eyebrow">SESSION</p><h2>Conversation</h2></div><span className="local-only">Memory only</span></div>
         <div className="messages" aria-live="polite">
@@ -139,7 +147,10 @@ export default function App() {
           </div>
         </form>
       </section>
-      <footer>Only Eve Connect's authenticated health and inference API is used. No direct Eve bearer token, device control, memory administration, or identity transfer is exposed.</footer>
+      ) : (
+        <KnowledgeLibrary base={base} accessToken={accessToken} />
+      )}
+      <footer>Only Eve Connect's authenticated health, inference, and read-only knowledge APIs are used. No direct Eve bearer token, device control, memory administration, or identity transfer is exposed.</footer>
     </main>
   );
 }
